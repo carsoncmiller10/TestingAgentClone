@@ -1,2 +1,13 @@
-data/input/
+# Data files - never commit raw data or outputs
+data/sources/*/input/*.csv
+data/sources/*/output/*.parquet
+
+# Config files - local per environment
+data/sources/*/config.yaml
+
+# Virtual environment
 .venv/
+
+# Python cache
+__pycache__/
+*.pyc
