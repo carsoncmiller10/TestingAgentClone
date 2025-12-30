@@ -25,7 +25,7 @@ This workspace uses a two-agent system for data pipeline development. Based on t
 **Purpose:** Create and maintain Python transformation code and agent instructions.
 
 **Responsibilities:**
-- Write Python code in `src/processor.py` to add new transformation capabilities
+- Write Python code in `1_code/processor.py` to add new transformation capabilities
 - Update these instructions (`.github/copilot-instructions.md`) when learnings occur
 - Convert approved suggestions into implemented features
 - Read tasks from `tasks.md` and implement them
@@ -36,7 +36,7 @@ This workspace uses a two-agent system for data pipeline development. Based on t
 3. Update relevant documentation if needed
 
 **Files the Builder works with:**
-- `src/processor.py` - Main processor code
+- `1_code/processor.py` - Main processor code
 - `.github/copilot-instructions.md` - These instructions
 - `tasks.md` - Read tasks from here
 
@@ -53,17 +53,26 @@ This workspace uses a two-agent system for data pipeline development. Based on t
 - Note capabilities that are missing ("I'd like to do X but cannot yet")
 - Update configuration file ONLY when approved by user
 
+**Standard File Processing Workflow:**
+When given a source file to process, the Worker must automatically:
+1. **Copy the source file** to the appropriate `2_data/{source}/1_input/` folder
+2. **Create/update the configuration** at `2_data/{source}/2_config/pipeline.yaml`
+3. **Run the processor** to do a first-pass conversion to parquet in `3_output/`
+4. **Then present the profiling report** along with confirmation that the file has been set up and processed
+
+Only transformation recommendations should require user approval before action.
+
 **Workflow:**
 1. Load and analyze the specified input file
-2. Run the processor with current `config/pipeline.yaml` settings
+2. Run the processor with `2_data/{source}/2_config/pipeline.yaml` settings
 3. Output profiling results and recommendations IN CHAT
 4. Wait for user approval before writing anything to `tasks.md`
 5. When approved, write suggestions as tasks for the Builder
 
 **Files the Worker works with:**
-- `config/pipeline.yaml` - The ONLY file Worker can edit
-- `data/input/` - Read source files from here
-- `data/output/` - Processed files go here
+- `2_data/{source}/2_config/pipeline.yaml` - Configuration for each data source
+- `2_data/{source}/1_input/` - Read source files from here
+- `2_data/{source}/3_output/` - Processed files go here
 - `tasks.md` - Write tasks here ONLY when user approves
 
 **Profiling Output Format:**
@@ -99,32 +108,34 @@ Format for confessional in `tasks.md`:
 
 ```
 Testing Agents/
+│
+├── 1_code/                      # Python code that does the work
+│   └── processor.py             # Data processor (Builder maintains)
+│
+├── 2_data/                      # All data sources live here
+│   └── _template/               # Copy this for each new data source
+│       ├── 1_input/             # Raw CSV files go here
+│       ├── 2_config/            # pipeline.yaml configuration
+│       │   └── pipeline.yaml
+│       └── 3_output/            # Processed files appear here
+│
 ├── .github/
-│   └── copilot-instructions.md   # These instructions
-├── config/
-│   └── pipeline.yaml             # Transformation configuration
-├── src/
-│   └── processor.py              # Data processor (Builder maintains)
-├── data/
-│   ├── input/                    # Source CSV files
-│   └── output/                   # Generated Parquet files
-└── tasks.md                      # Task backlog
+│   └── copilot-instructions.md  # These instructions
+│
+├── tasks.md                     # Task backlog
+├── requirements.txt             # Python dependencies
+└── README.md                    # User-facing documentation
 ```
 
 ---
 
 ## Configuration Schema
 
-The `config/pipeline.yaml` follows this structure:
+Each data source has its own `2_config/pipeline.yaml`:
 
 ```yaml
-input:
-  path: "data/input/"
-  file: "filename.csv"
-
 output:
-  path: "data/output/"
-  format: "parquet"
+  format: "parquet"   # or "csv"
 
 steps:
   - name: "remove_columns"
@@ -133,3 +144,18 @@ steps:
 ```
 
 Steps are executed sequentially in the order listed.
+
+---
+
+## Running the Processor
+
+```bash
+python 1_code/processor.py <data_source_name>
+```
+
+Example:
+```bash
+python 1_code/processor.py my_sales_data
+```
+
+This processes the data source folder at `2_data/my_sales_data/`.

@@ -1,0 +1,16 @@
+# Pipeline Configuration
+# This file controls how your data gets transformed
+
+# What format should the output be?
+output:
+  format: "parquet"   # Options: "parquet" or "csv"
+
+# What transformations should we apply?
+# Steps run in order, top to bottom
+steps:
+  
+  # Example: Remove columns you don't need
+  - name: "remove_columns"
+    columns: []       # Add column names here, like: ["Column1", "Column2"]
+  
+  # More transformation types will be added here as we build them
