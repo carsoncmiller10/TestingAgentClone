@@ -4,6 +4,56 @@ A simple, beginner-friendly data processing pipeline. This project is designed t
 
 ---
 
+## 🎯 What Is This Project All About?
+
+**In plain English:** This project takes messy data files (like CSVs from exports) and cleans them up automatically. But here's the cool part—it uses AI agents to help you do this, and you can teach those agents new tricks over time.
+
+### The Big Picture
+
+Imagine you get a CSV file with 50 columns, but you only need 10 of them. Instead of manually deleting columns in Excel every time, you tell this system "remove these columns" once, and it does it automatically—forever, for any file you throw at it.
+
+### What Are the AI Agents?
+
+This project has **two AI assistants** that work together like a team:
+
+| Agent | Role | Think of it like... |
+|-------|------|---------------------|
+| **WORKER** | Looks at your data, runs the processor, tells you what's wrong and what could be improved | A **data analyst** who reviews your files and gives recommendations |
+| **BUILDER** | Writes the Python code to add new features when the Worker says "I wish I could do X" | A **developer** who builds new tools when you need them |
+
+**The workflow:**
+1. You give the **Worker** a file → it processes it and says "Hey, you might want to remove these junk columns"
+2. You approve → the **Worker** writes a task for the **Builder**
+3. The **Builder** implements the feature → now everyone can use it
+
+This creates a **feedback loop** where the system gets smarter over time based on real data problems.
+
+### What Can It Currently Do?
+
+Right now, the processor has these transformation capabilities:
+
+| Transformation | What It Does | Status |
+|----------------|--------------|--------|
+| `remove_columns` | Delete columns you don't need | ✅ Working |
+| *(more coming)* | As the Builder adds features, they'll appear here | 🔨 In Progress |
+
+### Why Does This Matter?
+
+1. **Repeatability** - Set it up once, run it forever. No more manual Excel work.
+2. **Learning Tool** - Watch how AI agents can collaborate to build software
+3. **Extensible** - The architecture is designed to grow. Need to rename columns? Merge files? Filter rows? The Builder can add those features.
+4. **Simple Structure** - Everything is numbered (`1_code`, `2_data`) so you always know where things are
+
+### How Do I Use It?
+
+**If you're just processing data:** Tell the Worker agent what file you want to process. It will set it up, run it, and show you a profiling report.
+
+**If you want new features:** Tell the Builder agent what capability you need. It will write the Python code to make it happen.
+
+**If you're learning:** Read through this README, look at `1_code/processor.py` to see how transformations work, and try processing a sample file to see it in action.
+
+---
+
 ## 📁 How This Project is Organized
 
 ```
