@@ -1,0 +1,10 @@
+# Pipeline Configuration
+# This file controls how your data gets transformed
+
+# What format should the output be?
+output:
+  format: "parquet"   # Options: "parquet" or "csv"
+
+# What transformations should we apply?
+# Steps run in order, top to bottom
+steps:

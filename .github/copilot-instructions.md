@@ -131,7 +131,7 @@ Testing Agents/
 
 ## Configuration Schema
 
-Each data source has its own `2_config/pipeline.yaml`:
+Each data source has its own `2_data/{source}/2_config/pipeline.yaml`:
 
 ```yaml
 output:
